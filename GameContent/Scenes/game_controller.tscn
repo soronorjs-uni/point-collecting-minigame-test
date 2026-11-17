@@ -94,4 +94,6 @@ text = "Infinite Dash"
 expand_icon = true
 script = ExtResource("5_cda1l")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1300115470]
+
 [connection signal="toggled" from="DevHUD/DevPanel/InfDashToggle" to="DevHUD/DevPanel/InfDashToggle" method="_on_toggled"]
