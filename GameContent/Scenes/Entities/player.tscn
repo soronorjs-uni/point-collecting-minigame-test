@@ -147,7 +147,7 @@ colors = PackedColorArray(0.88, 0.86, 0, 1, 1, 1, 1, 0)
 texture_filter = 3
 collision_mask = 0
 script = ExtResource("1_ado7o")
-SPEED = 800.0
+SPEED = 700.0
 DASH_SPEED = 2500.0
 dashing_available = false
 
@@ -171,8 +171,8 @@ script = ExtResource("3_pncag")
 material = SubResource("ShaderMaterial_jqded")
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("4_ifjf5")
-animation = &"Walk"
-frame_progress = 0.4040168
+animation = &"WalkLeft"
+frame_progress = 0.6338692
 
 [node name="Effects" type="MeshInstance2D" parent="." unique_id=681103412]
 material = SubResource("ShaderMaterial_yf5fn")

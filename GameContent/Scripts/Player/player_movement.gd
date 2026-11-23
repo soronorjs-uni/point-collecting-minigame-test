@@ -18,6 +18,9 @@ func _ready() -> void:
 	FX_animation.play("RESET")
 
 func _physics_process(delta: float) -> void:
+	var scaledDelta = delta * 100
+	var speedScale = velocity.length() / (100.0 * (1/0.16667))
+	
 	var direction := Input.get_axis("move_left", "move_right")
 	
 	# Burst Velocity
@@ -35,10 +38,13 @@ func _physics_process(delta: float) -> void:
 			dashing_available = false
 
 	if direction:
-		player_sprite.play("Walk", .1 * SPEED, false)
+		if sign(velocity.x) == 1:
+			player_sprite.play("WalkRight", speedScale, false)
+		if sign(velocity.x) == -1:
+			player_sprite.play("WalkLeft", speedScale, false)
 		if !animationPlayer.current_animation == "dash":
 			trail.trail_point_limit = 0
-		velocity.x = direction * (SPEED + dash_velocity)
+		velocity.x = direction * (SPEED + dash_velocity) * scaledDelta
 	else:
 		player_sprite.stop()
 		velocity.x = move_toward(velocity.x, 0.0, SPEED)
