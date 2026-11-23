@@ -18,7 +18,9 @@ func _ready() -> void:
 	FX_animation.play("RESET")
 
 func _physics_process(delta: float) -> void:
-	var scaledDelta = delta * 100
+	delta *= GameController.game_time_scale
+	var scaledDelta = (delta * 100)
+	print(GameController.game_time_scale)
 	var speedScale = velocity.length() / (100.0 * (1/0.16667))
 	
 	var direction := Input.get_axis("move_left", "move_right")

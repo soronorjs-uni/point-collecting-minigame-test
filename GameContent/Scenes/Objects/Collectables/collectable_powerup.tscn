@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://nj2flcrveed1" path="res://GameContent/Scenes/Objects/collectable_base.tscn" id="1_l7er6"]
 [ext_resource type="Texture2D" uid="uid://upu3gfqyeef" path="res://images/Sprites/collectible_icon.png" id="2_bl5nl"]
-[ext_resource type="Shader" uid="uid://d1edtscgmskxf" path="res://GameContent/Shaders/new_visual_shader.tres" id="2_qt78y"]
+[ext_resource type="Shader" uid="uid://d1edtscgmskxf" path="res://GameContent/Shaders/electrify.tres" id="2_qt78y"]
 [ext_resource type="Script" uid="uid://62ghinwucx04" path="res://GameContent/Scripts/FX/trail.gd" id="4_bl5nl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6ulfu"]

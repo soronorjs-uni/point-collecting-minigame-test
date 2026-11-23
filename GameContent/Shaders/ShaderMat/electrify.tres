@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c7j8mhgvmdwn0"]
+
+[ext_resource type="Shader" uid="uid://d1edtscgmskxf" path="res://GameContent/Shaders/electrify.tres" id="1_10xqe"]
+
+[resource]
+shader = ExtResource("1_10xqe")
+shader_parameter/ColorParameter = Color(0.95686275, 0.8039216, 0, 1)
+shader_parameter/game_time_scale = 0.0
+shader_parameter/FloatParameter = 1.0

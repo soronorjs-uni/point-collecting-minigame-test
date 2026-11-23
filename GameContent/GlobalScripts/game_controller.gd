@@ -9,6 +9,13 @@ signal vignette_effect(color: Color)
 
 signal cam_shake(intensity: int, time: float)
 
+var game_time_scale : float = 1.0:
+	set(value):
+		game_time_scale = value
+		var electrify: ShaderMaterial = load("res://GameContent/Shaders/ShaderMat/electrify.tres")
+		
+		electrify.set_shader_parameter("game_time_scale", value)
+
 var current_score: int:
 	set(value):
 		if value >= 0:
@@ -23,29 +30,34 @@ var spawn_delay: float = 1.0
 
 var inf_dash : bool = false
 
-func _ready() -> void:
-	game_over.connect(transition_time_scale.bind([0.0, 0.1]))
-
 func set_game_paused(paused: bool):
 	get_tree().paused = paused
-	Engine.time_scale = 1.0
 	
 func transition_time_scale(target_scale: float, duration: float) -> void:
 	vignette_effect.emit(Color.BLACK)
-	var tween := create_tween()
 	# Set process mode to always or idle if you still want transitions during slow-mo/pause
-	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tween.tween_property(Engine, "time_scale", target_scale, duration)\
+	var tween := create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
+	tween.tween_property(self, "game_time_scale", target_scale, duration)\
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_OUT)
+		
+	while tween.is_running():
+		await get_tree().create_timer(0.01).timeout
+		#tween.set_speed_scale(game_time_scale)
 
-	await get_tree().create_timer(0.5, true, true, true).timeout
+	await get_tree().create_timer(duration, true, true, true).timeout
 	tween.stop()
-	get_tree().paused = !target_scale
+	tween.kill()
+	#get_tree().paused = !target_scale
+	
+	while tween.is_running():
+		print(game_time_scale)
 
 func reset():
 	spawn_delay = GlobalConfig.default_spawn_delay
-	Engine.time_scale = 1.0
+	GameController.game_time_scale = 1.0
+	print(GameController.game_time_scale)
 	get_tree().paused = false
 	SceneManager.load_scene("res://GameContent/Scenes/game.tscn")
 	current_score = 0
