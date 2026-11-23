@@ -17,7 +17,7 @@ pointAmount = 1
 [node name="Trail" type="Line2D" parent="." index="3" unique_id=838932664]
 top_level = true
 z_index = -1
-width = 50.0
+width = 64.0
 width_curve = SubResource("Curve_8qgc5")
 gradient = SubResource("Gradient_iylmf")
 joint_mode = 2

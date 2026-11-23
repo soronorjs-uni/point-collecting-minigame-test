@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c6jl1icg6t2y4"]
 
 [ext_resource type="PackedScene" uid="uid://nj2flcrveed1" path="res://GameContent/Scenes/Objects/collectable_base.tscn" id="1_l7er6"]
-[ext_resource type="Texture2D" uid="uid://bev2qb0ved0up" path="res://icon.svg" id="2_21450"]
+[ext_resource type="Texture2D" uid="uid://upu3gfqyeef" path="res://images/Sprites/collectible_icon.png" id="2_bl5nl"]
 [ext_resource type="Shader" uid="uid://d1edtscgmskxf" path="res://GameContent/Shaders/new_visual_shader.tres" id="2_qt78y"]
 [ext_resource type="Script" uid="uid://62ghinwucx04" path="res://GameContent/Scripts/FX/trail.gd" id="4_bl5nl"]
 
@@ -10,12 +10,12 @@ shader = ExtResource("2_qt78y")
 shader_parameter/ColorParameter = Color(0.95686275, 0.8039216, 0, 1)
 shader_parameter/FloatParameter = 0.0
 
-[sub_resource type="Curve" id="Curve_qxc68"]
+[sub_resource type="Curve" id="Curve_bl5nl"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="Gradient" id="Gradient_0ha3i"]
-colors = PackedColorArray(1.5720325, 1.5296973, 0, 1, 1, 1, 1, 0)
+[sub_resource type="Gradient" id="Gradient_qxc68"]
+colors = PackedColorArray(1.825, 1.42, 0, 1, 1, 1, 1, 0)
 
 [node name="Collectable" unique_id=1832340993 instance=ExtResource("1_l7er6")]
 gravity_scale = 1.0
@@ -25,13 +25,12 @@ vignetteColor = Color(0.61822325, 0.47596854, 0.1427913, 1)
 
 [node name="Sprite2D2" type="Sprite2D" parent="." index="0" unique_id=10012621]
 modulate = Color(1.8247963, 1.4195247, 0, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_21450")
+texture = ExtResource("2_bl5nl")
 
 [node name="Sprite2D" parent="." index="1" unique_id=1091172272]
 modulate = Color(1.8247963, 1.4195247, 0, 1)
 material = SubResource("ShaderMaterial_6ulfu")
-scale = Vector2(0.55, 0.55)
+scale = Vector2(1.05, 1.05)
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=1777644734]
 visible = false
@@ -39,12 +38,12 @@ visible = false
 [node name="Area2D" parent="." index="3" unique_id=908547874]
 visible = false
 
-[node name="Trail" type="Line2D" parent="." index="4" unique_id=1041422528]
+[node name="Trail" type="Line2D" parent="." index="4" unique_id=1684826533]
 top_level = true
 z_index = -1
-width = 50.0
-width_curve = SubResource("Curve_qxc68")
-gradient = SubResource("Gradient_0ha3i")
+width = 64.0
+width_curve = SubResource("Curve_bl5nl")
+gradient = SubResource("Gradient_qxc68")
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2

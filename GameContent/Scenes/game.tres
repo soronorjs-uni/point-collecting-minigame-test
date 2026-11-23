@@ -1,0 +1,48 @@
+[gd_resource type="VisualShader" format=3 uid="uid://cgo84y7d1hgln"]
+
+[ext_resource type="Script" uid="uid://cj3kham1lpwdf" path="res://addons/uv/animated/distortionUVAnimated.gd" id="1_vfhu3"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_n8n0a"]
+output_port_for_preview = 0
+input_name = "screen_uv"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_pvocb"]
+output_port_for_preview = 0
+source = 1
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_xuiiy"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(16, 0)]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_jejfu"]
+output_port_for_preview = 0
+input_name = "screen_pixel_size"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_mceyj"]
+output_port_for_preview = 0
+default_input_values = [0, Vector2(0, 0), 1, Vector2(16, 0)]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeCustom" id="VisualShaderNodeCustom_pvocb"]
+output_port_for_preview = 0
+default_input_values = [1, 1.0, 2, 1.0, 3, 1.0, 4, 1.0, 5, 1.0, 6, 0.5]
+initialized = true
+script = ExtResource("1_vfhu3")
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(510, 170)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_n8n0a")
+nodes/fragment/2/position = Vector2(-950, 130)
+nodes/fragment/4/node = SubResource("VisualShaderNodeTexture_pvocb")
+nodes/fragment/4/position = Vector2(-50, 230)
+nodes/fragment/5/node = SubResource("VisualShaderNodeVectorOp_xuiiy")
+nodes/fragment/5/position = Vector2(-560, 180)
+nodes/fragment/6/node = SubResource("VisualShaderNodeInput_jejfu")
+nodes/fragment/6/position = Vector2(-720, 440)
+nodes/fragment/7/node = SubResource("VisualShaderNodeVectorOp_mceyj")
+nodes/fragment/7/position = Vector2(-330, 350)
+nodes/fragment/8/node = SubResource("VisualShaderNodeCustom_pvocb")
+nodes/fragment/8/position = Vector2(-260, -130)
+nodes/fragment/connections = PackedInt32Array(4, 0, 0, 0, 2, 0, 5, 0, 5, 0, 7, 0, 6, 0, 7, 1, 2, 0, 8, 0, 8, 0, 4, 0)

@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://nj2flcrveed1"]
 
 [ext_resource type="Script" uid="uid://dyf2y48iub67u" path="res://GameContent/Scripts/Objects/collectable.gd" id="1_fx02j"]
-[ext_resource type="Texture2D" uid="uid://bev2qb0ved0up" path="res://icon.svg" id="1_igwj3"]
+[ext_resource type="Texture2D" uid="uid://upu3gfqyeef" path="res://images/Sprites/collectible_icon.png" id="2_f831t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(70, 70)
 
 [node name="Collectable" type="RigidBody2D" unique_id=1832340993]
+texture_filter = 3
 collision_mask = 0
 gravity_scale = 0.75
 lock_rotation = true
@@ -16,8 +17,8 @@ spawnChance = -1.0
 vignetteColor = Color(0, 0, 0, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1091172272]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_igwj3")
+position = Vector2(0.49999857, 0.5000001)
+texture = ExtResource("2_f831t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1777644734]
 position = Vector2(0.5, 0.5)

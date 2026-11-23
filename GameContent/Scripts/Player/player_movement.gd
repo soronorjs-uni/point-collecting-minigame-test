@@ -12,8 +12,9 @@ var dashing = false
 @onready var FX_animation = $FX
 @onready var trail = $Trail
 
+@onready var player_sprite = $AnimatedSprite2D
+
 func _ready() -> void:
-	animationPlayer.play("RESET")
 	FX_animation.play("RESET")
 
 func _physics_process(delta: float) -> void:
@@ -24,9 +25,8 @@ func _physics_process(delta: float) -> void:
 		if dashing_available || GameController.inf_dash:
 			trail.trail_point_limit = 10
 			GameController.cam_shake.emit(8, 0.1)
-			animationPlayer.current_animation = "dash"
-			animationPlayer.play("dash")
 			FX_animation.play("electricity", -1, -1, true)
+			animationPlayer.play("dash")
 			dash_velocity = DASH_SPEED
 			if dash_tween:
 				dash_tween.stop()
@@ -35,12 +35,12 @@ func _physics_process(delta: float) -> void:
 			dashing_available = false
 
 	if direction:
+		player_sprite.play("Walk", .1 * SPEED, false)
 		if !animationPlayer.current_animation == "dash":
-			animationPlayer.play("walk_loop")
 			trail.trail_point_limit = 0
 		velocity.x = direction * (SPEED + dash_velocity)
 	else:
-		animationPlayer.stop()
+		player_sprite.stop()
 		velocity.x = move_toward(velocity.x, 0.0, SPEED)
 		
 	trail.display_trail()

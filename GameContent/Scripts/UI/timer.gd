@@ -16,7 +16,6 @@ func _process(delta: float) -> void:
 		$".".text = "%02d:%03d" % [seconds, msec]
 		
 		GameController.spawn_delay -= 0.05 * delta
-		print(GameController.spawn_delay)
 
 func _on_timer_timeout() -> void:
 	GameController.game_over.emit()
