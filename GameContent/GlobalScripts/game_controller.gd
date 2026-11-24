@@ -36,17 +36,14 @@ func set_game_paused(paused: bool):
 func transition_time_scale(target_scale: float, duration: float) -> void:
 	vignette_effect.emit(Color.BLACK)
 	# Set process mode to always or idle if you still want transitions during slow-mo/pause
+	var timer = get_tree().create_timer(duration - 0.1, true, true, true)
 	var tween := create_tween()
-	tween.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(self, "game_time_scale", target_scale, duration)\
-		.set_trans(Tween.TRANS_SINE)\
+		.set_trans(Tween.TRANS_EXPO)\
 		.set_ease(Tween.EASE_OUT)
-		
-	while tween.is_running():
-		await get_tree().create_timer(0.01).timeout
-		tween.set_speed_scale(game_time_scale)
 
-	await get_tree().create_timer(duration, true, true, true).timeout
+	await timer.timeout
 	get_tree().paused = !target_scale
 	tween.stop()
 	tween.kill()
