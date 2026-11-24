@@ -38,7 +38,7 @@ func transition_time_scale(target_scale: float, duration: float) -> void:
 	# Set process mode to always or idle if you still want transitions during slow-mo/pause
 	var timer = get_tree().create_timer(duration - 0.1, true, true, true)
 	var tween := create_tween()
-	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
 	tween.tween_property(self, "game_time_scale", target_scale, duration)\
 		.set_trans(Tween.TRANS_EXPO)\
 		.set_ease(Tween.EASE_OUT)
