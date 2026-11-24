@@ -44,15 +44,12 @@ func transition_time_scale(target_scale: float, duration: float) -> void:
 		
 	while tween.is_running():
 		await get_tree().create_timer(0.01).timeout
-		#tween.set_speed_scale(game_time_scale)
+		tween.set_speed_scale(game_time_scale)
 
 	await get_tree().create_timer(duration, true, true, true).timeout
+	get_tree().paused = !target_scale
 	tween.stop()
 	tween.kill()
-	#get_tree().paused = !target_scale
-	
-	while tween.is_running():
-		print(game_time_scale)
 
 func reset():
 	spawn_delay = GlobalConfig.default_spawn_delay

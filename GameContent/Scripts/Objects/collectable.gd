@@ -24,3 +24,7 @@ func _on_body_entered(body: Node2D) -> void:
 func _process(delta: float) -> void:
 	if trail:
 		trail.display_trail()
+		
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	state.linear_velocity *= GameController.game_time_scale
+	gravity_scale *= GameController.game_time_scale

@@ -5,7 +5,7 @@ func _ready() -> void:
 
 func display():
 	$Button.visible = true
-	GameController.transition_time_scale(0.0, 0.1)
+	GameController.transition_time_scale(0.0, 0.5)
 
 func _on_pressed() -> void:
 	GameController.reset()
