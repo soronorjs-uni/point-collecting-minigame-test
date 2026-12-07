@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://i7p0amqeq20g"]
 
-[ext_resource type="Texture2D" uid="uid://bev2qb0ved0up" path="res://icon.svg" id="1_7by1v"]
 [ext_resource type="Script" uid="uid://cc55n8akqye51" path="res://GameContent/Scripts/Levels/level_controller.gd" id="1_8b6ow"]
 [ext_resource type="CompressedTexture3D" uid="uid://dqn6ai7irpkty" path="res://images/PostProcessing/ultra_65.png" id="2_s1nlh"]
 [ext_resource type="Script" uid="uid://to0xn5shcvd3" path="res://GameContent/Scripts/collectable_spawner.gd" id="3_8b6ow"]
+[ext_resource type="Texture2D" uid="uid://322rnruk8oom" path="res://images/Sprites/Background.png" id="3_s1nlh"]
 [ext_resource type="PackedScene" uid="uid://cjoj5ecra1wrp" path="res://GameContent/Scenes/Entities/player.tscn" id="3_v34lu"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
@@ -34,12 +34,13 @@ environment = SubResource("Environment_g4v7s")
 modulate = Color(0.6990122, 0.6990122, 0.6990122, 1)
 z_index = -1
 scroll_offset = Vector2(-977, -518)
-repeat_size = Vector2(1920, 1030)
+repeat_size = Vector2(1920, 1024)
 autoscroll = Vector2(20, 20)
 metadata/_edit_lock_ = true
 
 [node name="TextureRect" type="TextureRect" parent="Background" unique_id=1361532852]
 modulate = Color(0.58707833, 0.58707833, 0.58707833, 1)
+texture_filter = 3
 anchors_preset = -1
 offset_left = 9.0
 offset_top = -25.0
@@ -47,7 +48,7 @@ offset_right = 1929.0
 offset_bottom = 1055.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_7by1v")
+texture = ExtResource("3_s1nlh")
 expand_mode = 2
 stretch_mode = 1
 metadata/_edit_use_anchors_ = true
