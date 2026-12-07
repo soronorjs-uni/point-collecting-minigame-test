@@ -166,8 +166,8 @@ script = ExtResource("3_pncag")
 material = SubResource("ShaderMaterial_jqded")
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("4_ifjf5")
-animation = &"WalkLeft"
-frame_progress = 0.6338692
+animation = &"WalkRight"
+frame_progress = 0.30844715
 
 [node name="Effects" type="MeshInstance2D" parent="." unique_id=681103412]
 material = ExtResource("6_ra2e0")

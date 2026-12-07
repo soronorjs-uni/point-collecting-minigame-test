@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 	delta *= GameController.game_time_scale
 	var scaledDelta = (delta * 100)
 	print(GameController.game_time_scale)
-	var speedScale = velocity.length() / (100.0 * (1/0.16667))
+	var speedScale = velocity.length() / (100.0 * (1/0.1666667))
 	
 	var direction := Input.get_axis("move_left", "move_right")
 	
@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 			trail.trail_point_limit = 0
 		velocity.x = direction * (SPEED + dash_velocity) * scaledDelta
 	else:
-		player_sprite.stop()
+		player_sprite.play("Idle", GameController.game_time_scale, false)
 		velocity.x = move_toward(velocity.x, 0.0, SPEED)
 		
 	trail.display_trail()
