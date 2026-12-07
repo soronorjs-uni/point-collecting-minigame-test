@@ -30,25 +30,30 @@ var spawn_delay: float = 1.0
 
 var inf_dash : bool = false
 
+var tweens : Array
+
 func set_game_paused(paused: bool):
 	get_tree().paused = paused
 	
 func transition_time_scale(target_scale: float, duration: float) -> void:
 	vignette_effect.emit(Color.BLACK)
-	# Set process mode to always or idle if you still want transitions during slow-mo/pause
 	var timer = get_tree().create_timer(duration - 0.1, true, true, true)
 	var tween := create_tween()
-	tween.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
 	tween.tween_property(self, "game_time_scale", target_scale, duration)\
 		.set_trans(Tween.TRANS_EXPO)\
 		.set_ease(Tween.EASE_OUT)
+		
+	tweens.append(tween)
 
 	await timer.timeout
-	get_tree().paused = !target_scale
 	tween.stop()
 	tween.kill()
 
 func reset():
+	for tween : Tween in tweens:
+		tween.stop()
+		tween.kill()
+	
 	spawn_delay = GlobalConfig.default_spawn_delay
 	GameController.game_time_scale = 1.0
 	print(GameController.game_time_scale)

@@ -26,6 +26,7 @@ func game_over():
 	
 	var tween = create_tween()
 	tween.set_ignore_time_scale(true)
-	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(environment, "adjustment_contrast", 1.5, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.play()
+	
+	GameController.tweens.append(tween)
