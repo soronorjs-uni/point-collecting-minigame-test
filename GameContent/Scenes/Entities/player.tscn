@@ -46,11 +46,11 @@ shader = SubResource("VisualShader_4n8t5")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jqded"]
 shader = ExtResource("4_ra2e0")
 shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 1.0
+shader_parameter/width = 1.5000000712500001
 shader_parameter/pattern = 0
 shader_parameter/inside = false
 shader_parameter/add_margins = true
-shader_parameter/number_of_images = Vector2(1, 1)
+shader_parameter/number_of_images = Vector2(73, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_57qmd"]
 
@@ -167,7 +167,7 @@ material = SubResource("ShaderMaterial_jqded")
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("4_ifjf5")
 animation = &"WalkRight"
-frame_progress = 0.30844715
+frame_progress = 0.06565712
 
 [node name="Effects" type="MeshInstance2D" parent="." unique_id=681103412]
 material = ExtResource("6_ra2e0")
